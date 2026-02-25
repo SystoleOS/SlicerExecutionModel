@@ -31,10 +31,10 @@ configure_file(
 #
 #
 
-# TODO Configure ModuleDescriptionParserConfig.cmake for the install tree.
-#
-#configure_file(
-#  ${ModuleDescriptionParser_SOURCE_DIR}/ModuleDescriptionParserInstallConfig.cmake.in
-#  ${ModuleDescriptionParser_BINARY_DIR}/install/ModuleDescriptionParserConfig.cmake
-#  @ONLY
-#  )
+# Configure ModuleDescriptionParserConfig.cmake for the install tree.
+file(MAKE_DIRECTORY ${ModuleDescriptionParser_BINARY_DIR}/install)
+configure_file(
+  ${ModuleDescriptionParser_SOURCE_DIR}/ModuleDescriptionParserInstallConfig.cmake.in
+  ${ModuleDescriptionParser_BINARY_DIR}/install/ModuleDescriptionParserConfig.cmake
+  @ONLY
+  )

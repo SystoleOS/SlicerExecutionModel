@@ -41,6 +41,20 @@ set(${PROJECT_NAME}_ITK_COMPONENTS
   ITKExpat # For Expat library
   )
 
+# Prevent loading of VTK-dependent ITK modules.  When itk-slicer is built with
+# Module_ITKVtkGlue=ON, ITKConfig.cmake's unconditional itk_module_config() call
+# (line 88) loads ALL enabled modules — including ITKVtkGlue and ITKVTK — before
+# honouring the COMPONENTS list.  ITKVtkGlue.cmake calls find_package(VTK) which
+# drags in Qt5, GLEW, and the full VTK dependency stack.
+#
+# _itk_module_config_recurse checks _${ns}_${mod}_USED first; itk_module_load
+# checks ${mod}_LOADED.  Pre-setting both guards makes both macros skip the VTK-
+# dependent modules without invoking find_package(VTK), letting this package
+# build against itk-slicer without the full VTK+Qt5+GLEW stack.
+set(_ITK_ITKVtkGlue_USED 1)
+set(_ITK_ITKVTK_USED 1)
+set(ITKVtkGlue_LOADED TRUE)
+set(ITKVTK_LOADED TRUE)
 find_package(ITK 4.3 COMPONENTS ${${PROJECT_NAME}_ITK_COMPONENTS} REQUIRED)
 include(${ITK_USE_FILE})
 
@@ -221,10 +235,15 @@ if(NOT DEFINED ${PROJECT_NAME}_INSTALL_LIB_DIR)
 endif()
 
 install(TARGETS ${lib_name}
+  EXPORT ModuleDescriptionParserTargets
   RUNTIME DESTINATION ${${PROJECT_NAME}_INSTALL_BIN_DIR} COMPONENT RuntimeLibraries
   LIBRARY DESTINATION ${${PROJECT_NAME}_INSTALL_LIB_DIR} COMPONENT RuntimeLibraries
   ARCHIVE DESTINATION ${${PROJECT_NAME}_INSTALL_LIB_DIR} COMPONENT Development
   )
+install(EXPORT ModuleDescriptionParserTargets
+  FILE ModuleDescriptionParserTargets.cmake
+  DESTINATION lib/${PROJECT_NAME}
+  COMPONENT Development)
 
 # --------------------------------------------------------------------------
 # Testing

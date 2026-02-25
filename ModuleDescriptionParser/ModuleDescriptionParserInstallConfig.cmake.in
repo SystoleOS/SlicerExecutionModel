@@ -1,19 +1,15 @@
-# ModuleDescriptionParser could be installed anywhere, so set all paths based
-# on where this file was found (which should be the lib/ModuleDescriptionParser
-# directory of the installation)
-get_filename_component(ModuleDescriptionParser_CONFIG_DIR
-  "${CMAKE_CURRENT_LIST_FILE}" PATH
-  )
-
-#
-set(ModuleDescriptionParser_INCLUDE_DIRS
-  "${ModuleDescriptionParser_CONFIG_DIR}/../../include/ModuleDescriptionParser"
-  )
-set(ModuleDescriptionParser_LIBRARY_DIRS
-  "${ModuleDescriptionParser_CONFIG_DIR}"
-  )
-set(ModuleDescriptionParser_USE_FILE
-  "${ModuleDescriptionParser_CONFIG_DIR}/UseModuleDescriptionParser.cmake"
-  )
-
-set(ITK_DIR "@ITK_DIR@")
+# ModuleDescriptionParser install-tree configuration file.
+# This file is found at lib/ModuleDescriptionParser/ModuleDescriptionParserConfig.cmake.
+get_filename_component(_mdp_dir "${CMAKE_CURRENT_LIST_FILE}" PATH)
+set(ModuleDescriptionParser_INCLUDE_DIRS "${_mdp_dir}/../../include/ModuleDescriptionParser")
+set(ModuleDescriptionParser_LIBRARY_DIRS "${_mdp_dir}")
+set(ModuleDescriptionParser_USE_FILE "${_mdp_dir}/UseModuleDescriptionParser.cmake")
+set(ModuleDescriptionParser_LIBRARIES ModuleDescriptionParser)
+set(ModuleDescriptionParser_ITK_COMPONENTS @ModuleDescriptionParser_ITK_COMPONENTS@)
+set(ModuleDescriptionParser_USE_SERIALIZER OFF)
+set(ITK_DIR "@ITK_DIR_CONFIG@")
+# Import the installed library target.
+if(NOT TARGET ModuleDescriptionParser
+    AND EXISTS "${_mdp_dir}/ModuleDescriptionParserTargets.cmake")
+  include("${_mdp_dir}/ModuleDescriptionParserTargets.cmake")
+endif()

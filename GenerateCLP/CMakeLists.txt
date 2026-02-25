@@ -28,6 +28,11 @@ include(${TCLAP_USE_FILE})
 set(${PROJECT_NAME}_ITK_COMPONENTS
   ${ModuleDescriptionParser_ITK_COMPONENTS}
   )
+# See ModuleDescriptionParser/CMakeLists.txt for explanation of these guards.
+set(_ITK_ITKVtkGlue_USED 1)
+set(_ITK_ITKVTK_USED 1)
+set(ITKVtkGlue_LOADED TRUE)
+set(ITKVTK_LOADED TRUE)
 find_package(ITK 4.3 COMPONENTS ${${PROJECT_NAME}_ITK_COMPONENTS} REQUIRED)
 set(ITK_NO_IO_FACTORY_REGISTER_MANAGER 1) # See Slicer/Libs/ITKFactoryRegistration/CMakeLists.txt
 include(${ITK_USE_FILE})
@@ -146,6 +151,10 @@ if(NOT ${PROJECT_NAME}_INSTALL_NO_DEVELOPMENT)
     DESTINATION lib/GenerateCLP
     COMPONENT Development
     RENAME UseGenerateCLP.cmake
+    )
+  install(FILES ${CMAKE_CURRENT_BINARY_DIR}/GenerateCLP.cmake
+    DESTINATION lib/GenerateCLP
+    COMPONENT Development
     )
 endif()
 

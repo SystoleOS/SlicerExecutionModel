@@ -60,10 +60,14 @@ configure_file(
 #
 #
 
-# TODO - Configure SlicerExecutionModelConfig.cmake for the install tree.
-#
-#configure_file(
-#  ${SlicerExecutionModel_SOURCE_DIR}/SlicerExecutionModelInstallConfig.cmake.in
-#  ${SlicerExecutionModel_BINARY_DIR}/install/SlicerExecutionModelConfig.cmake
-#  @ONLY
-#  )
+# Configure SlicerExecutionModelConfig.cmake for the install tree.
+configure_file(
+  ${SlicerExecutionModel_SOURCE_DIR}/SlicerExecutionModelInstallConfig.cmake.in
+  ${SlicerExecutionModel_BINARY_DIR}/install/SlicerExecutionModelConfig.cmake
+  @ONLY
+  )
+install(FILES
+  ${SlicerExecutionModel_BINARY_DIR}/install/SlicerExecutionModelConfig.cmake
+  DESTINATION lib
+  RENAME SlicerExecutionModelConfig.cmake
+  COMPONENT Development)

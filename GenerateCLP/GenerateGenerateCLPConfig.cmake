@@ -20,3 +20,16 @@ set(ITK_DIR_CONFIG ${ITK_DIR})
 configure_file(${GenerateCLP_SOURCE_DIR}/GenerateCLPConfig.cmake.in
   ${GenerateCLP_BINARY_DIR}/GenerateCLPConfig.cmake @ONLY)
 
+
+# Settings specific for installation trees
+# Generate GenerateCLPConfig.cmake and UseGenerateCLP.cmake for install tree.
+file(MAKE_DIRECTORY ${GenerateCLP_BINARY_DIR})
+set(GenerateCLP_CONFIG_DIR "${GenerateCLP_BINARY_DIR}")  # used in InstallConfig template
+configure_file(
+  ${GenerateCLP_SOURCE_DIR}/GenerateCLPInstallConfig.cmake.in
+  ${GenerateCLP_BINARY_DIR}/GenerateCLPConfig.cmake_install
+  @ONLY)
+configure_file(
+  ${GenerateCLP_SOURCE_DIR}/UseGenerateCLP.cmake.in
+  ${GenerateCLP_BINARY_DIR}/UseGenerateCLP.cmake_install
+  @ONLY)

@@ -1,11 +1,5 @@
-# tclap could be installed anywhere, so set all paths based on where
-# this file was found (which should be the lib/tclap directory of the
-# installation)
-get_filename_component(tclap_CONFIG_DIR "${CMAKE_CURRENT_LIST_FILE}" PATH)
-
-# The TCLAP include directories.
-#    tclap include files referenced as "tclap/foo.h"
-set(TCLAP_INCLUDE_DIRS "${tclap_CONFIG_DIR}/../../include/")
-
-# The TCLAP USE file
-set(TCLAP_USE_FILE "${tclap_CONFIG_DIR}/UseTCLAP.cmake")
+# TCLAP install-tree configuration file.
+# This file is found at lib/tclap/TCLAPConfig.cmake.
+get_filename_component(_tclap_dir "${CMAKE_CURRENT_LIST_FILE}" PATH)
+set(TCLAP_INCLUDE_DIRS "${_tclap_dir}/../../include")
+set(TCLAP_USE_FILE "${_tclap_dir}/UseTCLAP.cmake")

@@ -247,3 +247,20 @@ foreach(SCRIPT ${allscripts})
   configure_file(${SCRIPT}
     ${CMAKE_CURRENT_BINARY_DIR}/CMake/${_fileName} COPYONLY IMMEDIATE)
 endforeach()
+
+# Install cmake scripts and UseSlicerExecutionModel.cmake for external builds.
+# NOTE: allscripts must be defined before this block.
+if(NOT DEFINED SlicerExecutionModel_INSTALL_NO_DEVELOPMENT)
+  set(SlicerExecutionModel_INSTALL_NO_DEVELOPMENT ON)
+endif()
+if(NOT SlicerExecutionModel_INSTALL_NO_DEVELOPMENT)
+  install(FILES ${CMAKE_CURRENT_BINARY_DIR}/UseSlicerExecutionModel.cmake
+    DESTINATION lib/CMake
+    COMPONENT Development)
+  foreach(_script ${allscripts})
+    get_filename_component(_fname ${_script} NAME)
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/CMake/${_fname}
+      DESTINATION lib/CMake
+      COMPONENT Development)
+  endforeach()
+endif()

@@ -23,6 +23,7 @@ configure_file(${TCLAP_SOURCE_DIR}/TCLAPConfig.cmake.in
 #    tclap include files referenced as "tclap/foo.h"
 
 
-# TODO- Configure TCLAPInstallConfig.cmake for the install tree.
-#configure_file(${TCLAP_SOURCE_DIR}/TCLAPInstallConfig.cmake.in
-#               ${TCLAP_BINARY_DIR}/install/TCLAPConfig.cmake @ONLY)
+# Configure TCLAPConfig.cmake for the install tree.
+file(MAKE_DIRECTORY ${TCLAP_BINARY_DIR}/install)
+configure_file(${TCLAP_SOURCE_DIR}/TCLAPInstallConfig.cmake.in
+               ${TCLAP_BINARY_DIR}/install/TCLAPConfig.cmake @ONLY)

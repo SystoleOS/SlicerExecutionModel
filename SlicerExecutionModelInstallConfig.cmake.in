@@ -1,0 +1,48 @@
+# SlicerExecutionModel install-tree configuration file.
+# This file is found at lib/SlicerExecutionModelConfig.cmake.
+get_filename_component(_sem_dir "${CMAKE_CURRENT_LIST_FILE}" PATH)
+
+# Sub-package cmake config directories (relative to lib/).
+set(GenerateCLP_DIR "${_sem_dir}/GenerateCLP")
+set(ModuleDescriptionParser_DIR "${_sem_dir}/ModuleDescriptionParser")
+set(TCLAP_DIR "${_sem_dir}/tclap")
+
+# SlicerExecutionModel cmake scripts and use-file.
+set(SlicerExecutionModel_CMAKE_DIR "${_sem_dir}/CMake")
+set(SlicerExecutionModel_USE_FILE "${_sem_dir}/CMake/UseSlicerExecutionModel.cmake")
+set(SlicerExecutionModel_DIR "${_sem_dir}")
+
+# Build flags baked in at Guix build time.
+set(SlicerExecutionModel_USE_UTF8 @SlicerExecutionModel_USE_UTF8@)
+
+# Check requested components and enable flags.
+if(SlicerExecutionModel_FIND_COMPONENTS)
+  foreach(component ${SlicerExecutionModel_FIND_COMPONENTS})
+    string(TOUPPER ${component} _COMPONENT)
+    set(SlicerExecutionModel_USE_${_COMPONENT} 1)
+  endforeach()
+else()
+  set(SlicerExecutionModel_USE_GENERATECLP 1)
+  set(SlicerExecutionModel_USE_MODULEDESCRIPTIONPARSER 1)
+  set(SlicerExecutionModel_USE_TCLAP 1)
+endif()
+
+if(SlicerExecutionModel_USE_MODULEDESCRIPTIONPARSER)
+  find_package(ModuleDescriptionParser REQUIRED)
+endif()
+if(SlicerExecutionModel_USE_GENERATECLP)
+  find_package(GenerateCLP REQUIRED)
+endif()
+if(SlicerExecutionModel_USE_TCLAP)
+  find_package(TCLAP REQUIRED)
+endif()
+
+set(SlicerExecutionModel_INCLUDE_DIRS
+  "${_sem_dir}/../include/ModuleDescriptionParser"
+  "${_sem_dir}/../include/GenerateCLP"
+  "${_sem_dir}/../include/tclap"
+  )
+set(SlicerExecutionModel_LIBRARIES ModuleDescriptionParser)
+set(SlicerExecutionModel_LIBRARY_DIRS
+  "${_sem_dir}/ModuleDescriptionParser"
+  )
